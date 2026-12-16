@@ -812,6 +812,12 @@ function renderFeeds(){
           ' <span class="badge b-amber" title="see Accountability > data quality">?</span>':""}</td>
         <td class="n">${f.outages}${(()=>{
             const t=base[f.name]||0;
+            // If the poller read the utility's own outage total, trust that:
+            // a 0 is only suspicious when their map says there ARE outages.
+            if(f.expected_outages!=null){
+              if(f.outages===0&&f.expected_outages>0){quiet++;return ' <span class="badge b-red" title="utility map shows '
+                +f.expected_outages+' outages but we parsed none">0?</span>';}
+              if(f.outages===0) return "";}
             if(!t||t<3) return "";
             if(f.outages===0){quiet++;return ' <span class="badge b-red" title="normally ~'
               +t+' per poll — reporting nothing without erroring">0?</span>';}

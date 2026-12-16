@@ -1,37 +1,63 @@
 name: gridwatch-poll
+# GitHub only fired the 15-minute schedule every ~8-24 hours (Dec 2026:
+# 05:14, 11:36 the day before, 14:15 and 00:10 the day before that...).
+# Scheduled triggers are best-effort and get dropped under load, so the
+# schedule alone can't give 15-minute polls. Instead each run LOOPS: it polls
+# every 15 minutes for ~5h40m, then dispatches the next run of itself.
+# The schedule stays as a backstop that restarts the chain if it breaks.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7 */3 * * *"
   workflow_dispatch:
 permissions:
   contents: write
   issues: write
+  actions: write        # lets the run dispatch its own successor
 concurrency:
   group: gridwatch
   cancel-in-progress: false
 jobs:
   poll:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 355  # GitHub's hard cap is 360
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - name: Poll outages and emit JSON
+      - name: Poll every 15 minutes, commit each snapshot
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DUKE_BASIC_TOKEN: ${{ secrets.DUKE_BASIC_TOKEN }}
           PJM_API_KEY: ${{ secrets.PJM_API_KEY }}
           EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
           AVANGRID_KEY: ${{ secrets.AVANGRID_KEY }}
-        run: python gridwatch.py poll --emit docs/data --no-db
-      - name: Commit snapshot
         run: |
           git config user.name "gridwatch-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/data
-          git diff --cached --quiet || git commit -m "poll $(date -u +%FT%TZ)"
-          git pull --rebase origin main || true
-          git push
+          end=$(( $(date +%s) + 340*60 ))     # stop looping after ~5h40m
+          while :; do
+            start=$(date +%s)
+            # one failed poll must not kill the whole loop
+            python gridwatch.py poll --emit docs/data --no-db \
+              || echo "::warning::poll failed at $(date -u +%FT%TZ)"
+            git add docs/data
+            if ! git diff --cached --quiet; then
+              git commit -q -m "poll $(date -u +%FT%TZ)"
+              for i in 1 2 3; do
+                git pull -q --rebase origin main && git push -q && break
+                sleep 10
+              done
+            fi
+            next=$(( start + 900 ))
+            [ "$next" -ge "$end" ] && break
+            sleep $(( next - $(date +%s) > 0 ? next - $(date +%s) : 0 ))
+          done
+      - name: Start the next run
+        if: ${{ !cancelled() }}   # cancel a run to stop the chain
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # workflow_dispatch is one of the few events GITHUB_TOKEN is allowed
+        # to trigger, so the chain keeps itself going.
+        run: gh workflow run gridwatch.yml --ref main

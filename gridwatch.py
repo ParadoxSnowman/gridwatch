@@ -273,8 +273,29 @@ class Kubra:
     def _qkh(quadkey):
         return quadkey[-3:][::-1]
 
+    def _summary_total(self, state):
+        """The utility's own headline count (the number their map shows),
+        from {interval_generation_data}/public/summary-1/data.json. Used only
+        to sanity-check our tile sweep; None if it can't be read."""
+        try:
+            base = ((state.get("data") or {})
+                    .get("interval_generation_data") or "").strip("/")
+            if not base:
+                return None
+            r = self.s.get(f"{KUBRA_BASE}/{base}/public/summary-1/data.json",
+                           timeout=20)
+            if r.status_code != 200:
+                return None
+            tots = ((r.json().get("summaryFileData") or {})
+                    .get("totals") or [])
+            return int(sum((t.get("total_outages") or 0) for t in tots))
+        except (requests.RequestException, ValueError, TypeError,
+                AttributeError):
+            return None
+
     def _prepare(self):
         state = self.current_state()
+        self.expected_outages = self._summary_total(state)
         template = self._extract_template(state)
         layer = self.cfg.get("kubra_layer", "cluster-5")
         print(f"[i] [{self.region['name']}] kubra template: {template} | layer: {layer}")
@@ -797,12 +818,25 @@ class DukeAPI(Kubra):
                 except Exception:
                     continue
                 candidates += _re.findall(r'Basic\s+([A-Za-z0-9+/=]{24,})', js)
-                keys = _re.findall(
-                    r'consumer[_A-Za-z]*[Kk]ey["\']?\s*[:=]\s*["\']([^"\']{8,80})',
-                    js)
-                secs = _re.findall(
-                    r'consumer[_A-Za-z]*[Ss]ecret["\']?\s*[:=]\s*["\']([^"\']{8,80})',
-                    js)
+
+                def _grab(kind):
+                    # Duke's bundle now writes the value behind a ternary:
+                    #   consumer_key_emp: currentEnv == 'local' ? local.x : '<value>'
+                    # so take the LAST quoted string on the right-hand side
+                    # (the hosted value), not only a quote right after ':'.
+                    vals = []
+                    for m in _re.finditer(r'consumer[_A-Za-z]*' + kind
+                                          + r'[_A-Za-z]*["\']?\s*[:=]\s*([^\n,}]{0,200})',
+                                          js, _re.I):
+                        # walk quoted strings left to right ('local' first,
+                        # then the hosted value) and keep the last long one
+                        q = [v for _, v in _re.findall(
+                            r'(["\'])([^"\'\n]*)\1', m.group(1))
+                            if 8 <= len(v) <= 80]
+                        if q:
+                            vals.append(q[-1])
+                    return vals
+                keys, secs = _grab("key"), _grab("secret")
                 for k, s2 in zip(keys, secs):
                     candidates.append(base64.b64encode(
                         f"{k}:{s2}".encode()).decode())
@@ -823,9 +857,12 @@ class DukeAPI(Kubra):
                 if r.status_code == 200:
                     DukeAPI._recovered_token = f"Basic {tok}"
                     self.s.headers["Authorization"] = f"Basic {tok}"
+                    # Actions logs on a public repo are public: don't echo it.
                     print(f"[i] [{name}] Duke token AUTO-RECOVERED from their "
-                          f"client bundle. Pin it: set repo secret "
-                          f"DUKE_BASIC_TOKEN to: Basic {tok}")
+                          f"client bundle (len {len(tok)}, starts "
+                          f"{tok[:4]}...). To pin it, copy the Authorization "
+                          f"header from their map in DevTools into the "
+                          f"DUKE_BASIC_TOKEN secret.")
                     return r
             except requests.RequestException:
                 continue
@@ -867,7 +904,13 @@ class DukeAPI(Kubra):
         self.s.headers.update(self._headers())
         try:
             r = self.s.get(url, timeout=30)
-            if r.status_code in (400, 401, 403):
+            # Apigee answers 500 "Unresolved variable : request.header.
+            # Authorization" when NO auth header is sent (e.g. the
+            # DUKE_BASIC_TOKEN secret is missing/empty). That is an auth
+            # problem, not a server outage, so route it to token recovery.
+            no_auth_500 = (r.status_code == 500
+                           and "request.header.Authorization" in (r.text or ""))
+            if r.status_code in (400, 401, 403) or no_auth_500:
                 if "Authorization" not in self.s.headers:
                     print(f"[!] [{name}] {r.status_code}: Duke requires Basic "
                           f"auth and no token is set. Add repo secret "
@@ -1161,8 +1204,13 @@ class AvangridAPI(Kubra):
 
     def fetch_outages(self):
         opco = self.region.get("opco")
-        key = (os.environ.get("AVANGRID_KEY")
-               or self.region.get("subscription_key"))
+        # Each opco (NYSEG / RG&E / CMP) has its OWN subscription key. A single
+        # AVANGRID_KEY env var used to override every region, which is why
+        # RG&E and CMP got 401s. Region key wins; then a per-opco env var
+        # (AVANGRID_KEY_RGE etc.); the shared env var is only a last resort.
+        key = (self.region.get("subscription_key")
+               or os.environ.get(f"AVANGRID_KEY_{str(opco).upper()}")
+               or os.environ.get("AVANGRID_KEY"))
         if not (opco and key):
             raise RuntimeError(
                 f"[{self.region['name']}] needs opco + subscription key "
@@ -1189,8 +1237,30 @@ class AvangridAPI(Kubra):
                 f"Avangrid {opco} returned non-JSON (HTTP {r.status_code}). "
                 f"Usually a wrong Origin header or an expired subscription "
                 f"key. Body starts: {body!r}")
-        rows = (data.get("counties") or data.get("data")
-                or data.get("outages") or (data if isinstance(data, list) else []))
+        # The API returns GeoJSON: {"outages": <int>, "features": [...]},
+        # each feature tagged properties.level = opco|county|town|hamlet|
+        # street. The old code looked for list-valued "counties"/"data"/
+        # "outages" keys, found an INT in "outages", and silently emitted
+        # nothing (NYSEG showed 0 every poll). Keep county rows only;
+        # properties.Outages = customers out, properties.customers = served.
+        feats = data.get("features") if isinstance(data, dict) else None
+        if isinstance(feats, list):
+            rows = []
+            for f in feats:
+                pr = f.get("properties") or {}
+                if str(pr.get("level", "")).lower() != "county":
+                    continue
+                co = (f.get("geometry") or {}).get("coordinates") or [None, None]
+                rows.append({"county": pr.get("county"),
+                             "lon": co[0], "lat": co[1],
+                             "custOut": pr.get("Outages") or 0,
+                             "etr": pr.get("EstRest") or ""})
+            print(f"[i] [{self.region['name']}] avangrid totals: "
+                  f"{data.get('outages')} customers out, "
+                  f"{data.get('incidents')} incidents")
+        else:
+            rows = (data.get("counties") or data.get("data")
+                    or (data if isinstance(data, list) else []))
         out = []
         for c in rows if isinstance(rows, list) else []:
             lat = c.get("lat") or c.get("latitude") or (c.get("centroid") or {}).get("lat")
@@ -1204,11 +1274,21 @@ class AvangridAPI(Kubra):
                         "lat": round(float(lat), 5), "lon": round(float(lon), 5),
                         "customers": int(cust) if cust else 0,
                         "cause": "", "crew_status": "",
-                        "etr": "", "cluster": True,
+                        "etr": str(c.get("etr") or ""), "cluster": True,
                         "region": self.region["name"]})
         print(f"[i] [{self.region['name']}] avangrid: {len(out)} county "
               f"aggregates (not point-level)")
         return out
+
+
+def _arcgis_time(v):
+    """ArcGIS date fields arrive as epoch milliseconds; make them ISO UTC."""
+    if v in (None, ""):
+        return ""
+    if isinstance(v, (int, float)) and v > 1e11:
+        return datetime.fromtimestamp(v / 1000, timezone.utc).isoformat(
+            timespec="seconds")
+    return str(v)
 
 
 class ArcGISFeed(Kubra):
@@ -1219,12 +1299,16 @@ class ArcGISFeed(Kubra):
     Field names vary by utility, so customers/cause/ETR are matched by
     fuzzy key rather than assumed."""
 
-    CUST_KEYS = ("customersaffected", "custaffected", "customers", "cust_a",
+    # customer_count: Consumers Energy's outage polygons (layer 2) — on that
+    # layer it is customers AFFECTED (on its county layers it means served,
+    # which is why only the outage layer is configured).
+    CUST_KEYS = ("customer_count", "customersaffected", "custaffected",
+                 "customers", "cust_a",
                  "numcustomers", "custout", "customersout", "affected")
     CAUSE_KEYS = ("cause", "outagecause", "causedesc", "cause_desc")
-    ETR_KEYS = ("etr", "estimatedrestoration", "esttimerestore",
+    ETR_KEYS = ("est_time_restoration", "etr", "estimatedrestoration", "esttimerestore",
                 "estimatedtimeofrestoration", "restoretime")
-    ID_KEYS2 = ("outageid", "incidentid", "objectid", "outage_id", "id")
+    ID_KEYS2 = ("job_id", "outageid", "incidentid", "objectid", "outage_id", "id")
 
     def fetch_outages(self):
         base = self.region.get("base", "").rstrip("/")
@@ -1258,6 +1342,14 @@ class ArcGISFeed(Kubra):
                 lat, lon = geom.get("y"), geom.get("x")
                 if lat is None and geom.get("points"):
                     lon, lat = geom["points"][0][:2]
+                if lat is None and geom.get("rings"):
+                    # Consumers Energy draws each outage as a POLYGON. These
+                    # used to be skipped (no x/y), so the feed always came back
+                    # empty. Use the outer ring's vertex average as the point.
+                    ring = [pt for pt in geom["rings"][0] if len(pt) >= 2]
+                    if ring:
+                        lon = sum(pt[0] for pt in ring) / len(ring)
+                        lat = sum(pt[1] for pt in ring) / len(ring)
                 if lat is None or lon is None:
                     continue
                 if bbox and not (bbox["south"] <= lat <= bbox["north"]
@@ -1285,7 +1377,7 @@ class ArcGISFeed(Kubra):
                             "customers": cust,
                             "cause": str(pick(self.CAUSE_KEYS) or ""),
                             "crew_status": "",
-                            "etr": str(pick(self.ETR_KEYS) or ""),
+                            "etr": _arcgis_time(pick(self.ETR_KEYS)),
                             "region": self.region["name"]})
         print(f"[i] [{self.region['name']}] arcgis: {len(out)} outages "
               f"from {len(layers)} layer(s)")
@@ -2625,12 +2717,17 @@ def fetch_pjm_flows(cfg, out_path):
 
 def _fetch_region(cfg, region):
     try:
-        outages = make_provider(cfg, region).fetch_outages()
-        print(f"[i] {region['name']}: {len(outages)} unique outages")
-        return {"outages": outages, "error": None}
+        prov = make_provider(cfg, region)
+        outages = prov.fetch_outages()
+        expected = getattr(prov, "expected_outages", None)
+        print(f"[i] {region['name']}: {len(outages)} unique outages"
+              + (f" (utility's own map says {expected})"
+                 if expected is not None else ""))
+        return {"outages": outages, "error": None, "expected": expected}
     except Exception as e:
         print(f"[!] region {region['name']} failed: {e}")
-        return {"outages": [], "error": f"{type(e).__name__}: {e}"[:160]}
+        return {"outages": [], "error": f"{type(e).__name__}: {e}"[:160],
+                "expected": None}
 
 
 def cmd_poll(cfg, emit_dir=None, no_db=False):
@@ -2652,7 +2749,8 @@ def cmd_poll(cfg, emit_dir=None, no_db=False):
                    "outages": len(res["outages"]),
                    "customers": sum(o.get("customers") or 0
                                     for o in res["outages"]),
-                   "error": res["error"]}
+                   "error": res["error"],
+                   "expected_outages": res.get("expected")}
                   for reg, res in zip(regions, results)]
     all_pts = [(o["lat"], o["lon"]) for outs in region_results for o in outs]
     wx.prefetch(all_pts)
@@ -3039,6 +3137,29 @@ def _emit_feed_audit(emit_dir, hist_dir, dates, regions):
     return nothing at all. Feeds that fail are marked suspect so their numbers
     can be excluded rather than silently polluting the statistics."""
     bbox = {r["name"]: r.get("bbox") for r in regions}
+    # Long-run baseline: median distinct outage locations per day over the
+    # last 30 days, per feed. Small utilities (NOVEC, AES Ohio, Kentucky
+    # Power...) routinely have < 5 outages on a quiet day, so an absolute
+    # "< 5 locations" rule flagged them as truncated when they were fine.
+    long_run = {}
+    for date in dates[-30:]:
+        p = os.path.join(hist_dir, f"{date}.ndjson")
+        if not os.path.exists(p):
+            continue
+        day_pos = {}
+        with open(p) as fh:
+            for line in fh:
+                try:
+                    r = json.loads(line)
+                except ValueError:
+                    continue
+                la, lo = r.get("lat"), r.get("lon")
+                if la is None or lo is None:
+                    continue
+                day_pos.setdefault(r.get("region", "?"), set()).add(
+                    (round(la, 4), round(lo, 4)))
+        for reg, ps in day_pos.items():
+            long_run.setdefault(reg, []).append(len(ps))
     per_day = {}
     for date in dates[-4:]:
         p = os.path.join(hist_dir, f"{date}.ndjson")
@@ -3104,8 +3225,12 @@ def _emit_feed_audit(emit_dir, hist_dir, dates, regions):
         if tot and zero / tot > .5:
             flags.append("most records carry no customer count")
         avg_pos = sum(len(p) for p in pos) / len(pos)
-        if avg_pos < 5:
-            flags.append("very few distinct locations — feed may be truncated")
+        lr = sorted(long_run.get(reg) or [0])
+        lr_med = lr[len(lr) // 2]
+        # Truncation = far below what THIS feed normally shows, not just small.
+        if avg_pos < 5 and lr_med >= 15 and avg_pos < 0.25 * lr_med:
+            flags.append(f"very few distinct locations ({round(avg_pos)}/day "
+                         f"vs ~{lr_med} normally) — feed may be truncated")
         counts = sorted(n for d in ds if reg in per_day[d]
                         for n in per_day[d][reg].get("per_poll", []))
         typical = counts[len(counts) // 2] if counts else 0

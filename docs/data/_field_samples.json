@@ -1,34 +1,24 @@
 {
- "generated_at": "2026-12-24T06:04:34+00:00",
+ "generated_at": "2026-12-24T06:19:03+00:00",
  "why": "diagnostic: identifying the real customers-affected field in each feed's payload",
  "feeds": {
   "NY-NGRID": [
    {
-    "parsed_customers": 4,
+    "parsed_customers": 17,
     "raw_desc": {
-     "n_out": 1,
+     "n_out": 2,
      "cust_a": {
-      "val": 4,
-      "mask": 5
+      "val": 17
      },
      "inc_id": null,
-     "crew_status": {
-      "EN-US": "Unassigned",
-      "ES-ES": "Sin Asignar",
-      "orig": "Unassigned"
-     },
-     "cluster": false,
+     "crew_status": null,
+     "cluster": true,
      "etr": "2026-12-24T09:30:00Z",
      "etr_confidence": null,
      "comments": null,
-     "cause": {
-      "EN-US": "Under Investigation",
-      "ES-ES": "Bajo Investigaci\u00f3n",
-      "orig": "Null"
-     },
+     "cause": null,
      "crew_icon": false,
-     "start_time": "2026-12-24T05:49:47Z",
-     "town": "Sinclairville"
+     "start_time": "2026-12-24T05:49:47Z"
     }
    },
    {
@@ -90,7 +80,7 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-24T07:30:00Z",
+     "etr": "2026-12-24T08:30:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
@@ -141,79 +131,9 @@
      "etr_confidence": null,
      "comments": null,
      "cause": {
-      "EN-US": "Equipment Damage",
-      "orig": "Equipment Damage"
+      "EN-US": "Emergency Equipment Repair",
+      "orig": "Emergency Equipment Repair"
      },
-     "crew_icon": false,
-     "start_time": null
-    }
-   }
-  ],
-  "OH": [
-   {
-    "parsed_customers": 19,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 19,
-      "mask": 20
-     },
-     "inc_id": null,
-     "crew_status": {
-      "EN-US": "Preparing for Dispatch - The next available crew will be dispatched to investigate your outage.",
-      "orig": "Preparing for Dispatch"
-     },
-     "cluster": false,
-     "etr": "2026-12-24T09:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": {
-      "EN-US": "Pending Investigation",
-      "orig": "Pending Investigation"
-     },
-     "crew_icon": false,
-     "start_time": null
-    }
-   },
-   {
-    "parsed_customers": 19,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 19,
-      "mask": 20
-     },
-     "inc_id": null,
-     "crew_status": {
-      "EN-US": "Additional Crews Requested - Due to the complexity of the repairs additional resources are required to safely restore power to your area.",
-      "orig": "Additional Crews Requested"
-     },
-     "cluster": false,
-     "etr": "2026-12-24T08:00:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": {
-      "EN-US": "Pending Investigation",
-      "orig": "Pending Investigation"
-     },
-     "crew_icon": false,
-     "start_time": null
-    }
-   },
-   {
-    "parsed_customers": 138,
-    "raw_desc": {
-     "n_out": 4,
-     "cust_a": {
-      "val": 138
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2026-12-24T08:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
      "crew_icon": false,
      "start_time": null
     }
@@ -284,6 +204,132 @@
     }
    }
   ],
+  "OH": [
+   {
+    "parsed_customers": 19,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 19,
+      "mask": 20
+     },
+     "inc_id": null,
+     "crew_status": {
+      "EN-US": "Preparing for Dispatch - The next available crew will be dispatched to investigate your outage.",
+      "orig": "Preparing for Dispatch"
+     },
+     "cluster": false,
+     "etr": "2026-12-24T09:30:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": {
+      "EN-US": "Pending Investigation",
+      "orig": "Pending Investigation"
+     },
+     "crew_icon": false,
+     "start_time": null
+    }
+   },
+   {
+    "parsed_customers": 19,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 19,
+      "mask": 20
+     },
+     "inc_id": null,
+     "crew_status": {
+      "EN-US": "Additional Crews Requested - Due to the complexity of the repairs additional resources are required to safely restore power to your area.",
+      "orig": "Additional Crews Requested"
+     },
+     "cluster": false,
+     "etr": "2026-12-24T08:00:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": {
+      "EN-US": "Pending Investigation",
+      "orig": "Pending Investigation"
+     },
+     "crew_icon": false,
+     "start_time": null
+    }
+   },
+   {
+    "parsed_customers": 118,
+    "raw_desc": {
+     "n_out": 3,
+     "cust_a": {
+      "val": 118
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2026-12-24T08:30:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": null
+    }
+   }
+  ],
+  "BGE": [
+   {
+    "parsed_customers": 56,
+    "raw_desc": {
+     "n_out": 7,
+     "cust_a": {
+      "val": 56
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2026-12-24T08:45:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-23T10:12:17Z"
+    }
+   },
+   {
+    "parsed_customers": 402,
+    "raw_desc": {
+     "n_out": 8,
+     "cust_a": {
+      "val": 402
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2026-12-24T09:15:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-23T19:23:49Z"
+    }
+   },
+   {
+    "parsed_customers": 120,
+    "raw_desc": {
+     "n_out": 21,
+     "cust_a": {
+      "val": 120
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "ETR-NULL",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-10-28T17:48:41Z"
+    }
+   }
+  ],
   "OH-AEP": [
    {
     "parsed_customers": 590,
@@ -336,68 +382,12 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-24T07:00:14Z",
+     "etr": "2026-12-24T08:30:14Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
      "crew_icon": false,
      "start_time": "2026-12-24T00:09Z"
-    }
-   }
-  ],
-  "BGE": [
-   {
-    "parsed_customers": 56,
-    "raw_desc": {
-     "n_out": 7,
-     "cust_a": {
-      "val": 56
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2026-12-24T08:45:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-23T10:12:17Z"
-    }
-   },
-   {
-    "parsed_customers": 425,
-    "raw_desc": {
-     "n_out": 10,
-     "cust_a": {
-      "val": 425
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2026-12-24T09:15:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-23T19:23:49Z"
-    }
-   },
-   {
-    "parsed_customers": 47,
-    "raw_desc": {
-     "n_out": 16,
-     "cust_a": {
-      "val": 47
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "ETR-NULL",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-10-28T17:48:41Z"
     }
    }
   ],
@@ -421,11 +411,11 @@
     }
    },
    {
-    "parsed_customers": 30,
+    "parsed_customers": 42,
     "raw_desc": {
      "n_out": 4,
      "cust_a": {
-      "val": 30
+      "val": 42
      },
      "inc_id": null,
      "crew_status": null,
@@ -465,6 +455,24 @@
    }
   ],
   "MA-NGRID": [
+   {
+    "parsed_customers": 17,
+    "raw_desc": {
+     "n_out": 2,
+     "cust_a": {
+      "val": 17
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2026-12-24T08:15:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-24T06:08:35Z"
+    }
+   },
    {
     "parsed_customers": 26,
     "raw_desc": {
@@ -506,7 +514,7 @@
       "orig": "Assigned"
      },
      "cluster": false,
-     "etr": "2026-12-24T06:15:00Z",
+     "etr": "2026-12-24T08:15:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": {
@@ -518,41 +526,27 @@
      "start_time": "2026-12-23T22:06:40Z",
      "town": "Westford"
     }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 4,
-      "mask": 5
-     },
-     "inc_id": null,
-     "crew_status": {
-      "EN-US": "Unassigned",
-      "ES-ES": "Sin Asignar",
-      "orig": "Unassigned"
-     },
-     "cluster": false,
-     "etr": "ETR-NULL",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": {
-      "EN-US": "Under Investigation",
-      "ES-ES": "Bajo Investigaci\u00f3n",
-      "orig": "Null"
-     },
-     "crew_icon": false,
-     "start_time": "2026-11-07T11:48:26Z",
-     "town": "Methuen"
-    }
    }
   ],
   "NE-EVERSOURCE": [
    {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "inc_id": "W6189916-0",
+     "cluster": false,
+     "cust_a": {
+      "val": 4,
+      "masked": true
+     },
+     "start": "2026-12-24T00:48:07-0500",
+     "etr": "2026-12-24T03:30:00-0500"
+    }
+   },
+   {
     "parsed_customers": 142,
     "raw_desc": {
      "inc_id": "W6189888-0",
+     "cause": "TREE",
      "cluster": false,
      "cust_a": {
       "val": 142
@@ -572,20 +566,6 @@
      },
      "start": "2026-12-23T21:38:01-0500",
      "etr": "2026-12-24T03:00:00-0500"
-    }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "inc_id": "W6189769-0",
-     "cause": "EQUP",
-     "cluster": false,
-     "cust_a": {
-      "val": 4,
-      "masked": true
-     },
-     "start": "2026-12-23T18:02:04-0500",
-     "etr": "ETR-EXP"
     }
    }
   ],
@@ -609,16 +589,16 @@
     }
    },
    {
-    "parsed_customers": 13,
+    "parsed_customers": 53,
     "raw_desc": {
-     "n_out": 2,
+     "n_out": 3,
      "cust_a": {
-      "val": 13
+      "val": 53
      },
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-24T08:00:00Z",
+     "etr": "2026-12-24T10:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
@@ -636,7 +616,7 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-24T08:00:00Z",
+     "etr": "2026-12-24T09:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
@@ -649,7 +629,7 @@
    {
     "parsed_customers": 157,
     "raw_desc": {
-     "n_out": 2,
+     "n_out": 3,
      "cust_a": {
       "val": 157
      },
@@ -674,7 +654,7 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-24T17:00:00Z",
+     "etr": "2026-12-24T23:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
@@ -692,7 +672,7 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-24T08:30:00Z",
+     "etr": "2026-12-24T21:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
@@ -715,7 +695,7 @@
       "orig": "RCVD"
      },
      "cluster": false,
-     "etr": "2026-12-24T08:00:00Z",
+     "etr": "2026-12-24T09:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": {
@@ -728,16 +708,16 @@
     }
    },
    {
-    "parsed_customers": 12,
+    "parsed_customers": 29,
     "raw_desc": {
-     "n_out": 2,
+     "n_out": 4,
      "cust_a": {
-      "val": 12
+      "val": 29
      },
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-24T08:00:00Z",
+     "etr": "2026-12-24T21:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
@@ -746,41 +726,55 @@
     }
    },
    {
-    "parsed_customers": 23,
+    "parsed_customers": 7,
     "raw_desc": {
-     "n_out": 5,
+     "n_out": 1,
      "cust_a": {
-      "val": 23
+      "val": 7
      },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2026-12-24T22:00:00Z",
+     "inc_id": "13221939",
+     "crew_status": {
+      "EN-US": "Pending",
+      "orig": "NEW"
+     },
+     "cluster": false,
+     "etr": "2026-12-24T11:00:00Z",
      "etr_confidence": null,
      "comments": null,
-     "cause": null,
+     "cause": {
+      "EN-US": "Under Evaluation",
+      "orig": "NA"
+     },
      "crew_icon": false,
-     "start_time": null
+     "start_time": null,
+     "feederID": "MD0345"
     }
    }
   ],
   "NJ-ACE": [
    {
-    "parsed_customers": 2,
+    "parsed_customers": 1,
     "raw_desc": {
-     "n_out": 2,
+     "n_out": 1,
      "cust_a": {
-      "val": 2
+      "val": 1
      },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2026-12-24T10:00:00Z",
+     "inc_id": "13218006",
+     "crew_status": {
+      "EN-US": "Pending",
+      "orig": "UAS"
+     },
+     "cluster": false,
+     "etr": "2026-12-24T09:00:00Z",
      "etr_confidence": null,
      "comments": null,
-     "cause": null,
+     "cause": {
+      "EN-US": "Under Evaluation",
+      "orig": "NA"
+     },
      "crew_icon": false,
-     "start_time": null
+     "start_time": null,
+     "feederID": "NJ0423"
     }
    },
    {
@@ -896,80 +890,6 @@
     }
    }
   ],
-  "NJ-PSEG": [
-   {
-    "parsed_customers": 205,
-    "raw_desc": {
-     "n_out": 2,
-     "cust_a": {
-      "val": 205
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2026-12-24T09:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-24T01:05:32Z"
-    }
-   },
-   {
-    "parsed_customers": 138,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 138
-     },
-     "inc_id": "OMS-12232026-00886",
-     "crew_status": {
-      "EN-US": "A crew is currently working to restore service.",
-      "es-US": "Un equipo est\u00e1 trabajando para restablecer el servicio.",
-      "orig": "Arrived"
-     },
-     "cluster": false,
-     "etr": "2026-12-24T06:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": {
-      "EN-US": "Under Investigation",
-      "es-US": "Bajo Investigaci\u00f3n",
-      "orig": "INV"
-     },
-     "crew_icon": true,
-     "start_time": "2026-12-24T04:20:51Z",
-     "jobStatus": {
-      "EN-US": "With Construction Dept",
-      "es-US": "Con el dpto. de construcci\u00f3n",
-      "orig": "CON"
-     }
-    }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 4,
-      "mask": 5
-     },
-     "inc_id": "OMS-12242026-00030",
-     "crew_status": {},
-     "cluster": false,
-     "etr": "2026-12-24T13:00:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": {
-      "EN-US": "Under Investigation",
-      "es-US": "Bajo Investigaci\u00f3n",
-      "orig": "INV"
-     },
-     "crew_icon": false,
-     "start_time": "2026-12-24T05:25:42Z"
-    }
-   }
-  ],
   "NY-CENHUD": [
    {
     "parsed_customers": 4,
@@ -1003,18 +923,14 @@
       "mask": 5
      },
      "inc_id": null,
-     "crew_status": {
-      "EN-US": "Pending",
-      "ES-ES": "Pendiente",
-      "orig": "dispatched"
-     },
+     "crew_status": {},
      "cluster": false,
-     "etr": "2026-12-24T10:00:00Z",
+     "etr": "2026-12-24T09:30:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
      "crew_icon": false,
-     "start_time": "2026-12-24T01:37:14Z"
+     "start_time": "2026-12-24T06:04:48Z"
     }
    },
    {
@@ -1038,6 +954,80 @@
      "cause": null,
      "crew_icon": false,
      "start_time": "2026-12-24T01:37:14Z"
+    }
+   }
+  ],
+  "NJ-PSEG": [
+   {
+    "parsed_customers": 205,
+    "raw_desc": {
+     "n_out": 2,
+     "cust_a": {
+      "val": 205
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2026-12-24T09:30:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-24T01:05:32Z"
+    }
+   },
+   {
+    "parsed_customers": 841,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 841
+     },
+     "inc_id": "OMS-12232026-00886",
+     "crew_status": {
+      "EN-US": "A crew is currently working to restore service.",
+      "es-US": "Un equipo est\u00e1 trabajando para restablecer el servicio.",
+      "orig": "Arrived"
+     },
+     "cluster": false,
+     "etr": "2026-12-24T06:30:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": {
+      "EN-US": "Overhead equipment failure",
+      "es-US": "Falla de equipo de arriba",
+      "orig": "211"
+     },
+     "crew_icon": true,
+     "start_time": "2026-12-24T04:20:51Z",
+     "jobStatus": {
+      "EN-US": "With Construction Dept",
+      "es-US": "Con el dpto. de construcci\u00f3n",
+      "orig": "CON"
+     }
+    }
+   },
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": "OMS-12242026-00147",
+     "crew_status": {},
+     "cluster": false,
+     "etr": "2026-12-24T14:00:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": {
+      "EN-US": "Under Investigation",
+      "es-US": "Bajo Investigaci\u00f3n",
+      "orig": "INV"
+     },
+     "crew_icon": false,
+     "start_time": "2026-12-24T05:49:10Z"
     }
    }
   ],
@@ -1070,9 +1060,9 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": false,
-     "etr": "2026-12-24T08:30:00Z",
+     "etr": "ETR-NULL",
      "etr_confidence": null,
-     "comments": null,
+     "comments": "Under Evaluation",
      "cause": {
       "orig": "Under Evaluation",
       "EN-US": "Under Evaluation",
@@ -1083,16 +1073,16 @@
     }
    },
    {
-    "parsed_customers": 8,
+    "parsed_customers": 1,
     "raw_desc": {
      "n_out": 1,
      "cust_a": {
-      "val": 8
+      "val": 1
      },
      "inc_id": null,
      "crew_status": null,
      "cluster": false,
-     "etr": "2026-12-24T09:30:00Z",
+     "etr": "2026-12-24T08:30:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": {
@@ -1107,11 +1097,35 @@
   ],
   "IN-IM": [
    {
-    "parsed_customers": 9,
+    "parsed_customers": 4,
     "raw_desc": {
-     "n_out": 3,
+     "n_out": 1,
      "cust_a": {
-      "val": 9
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": "2767381",
+     "crew_status": {
+      "EN-US": "Assessing",
+      "es-US": "Evaluar",
+      "orig": "Dispatched"
+     },
+     "cluster": false,
+     "etr": "ETR-EXP",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-24T05:48Z"
+    }
+   },
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 2,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
      },
      "inc_id": null,
      "crew_status": null,
@@ -1149,24 +1163,6 @@
      "crew_icon": false,
      "start_time": "2026-12-24T03:18Z"
     }
-   },
-   {
-    "parsed_customers": 73,
-    "raw_desc": {
-     "n_out": 2,
-     "cust_a": {
-      "val": 73
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "ETR-EXP",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-24T04:27Z"
-    }
    }
   ],
   "KY-AEP": [
@@ -1193,6 +1189,29 @@
     }
    },
    {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": "4697421",
+     "crew_status": {
+      "EN-US": "Assessing",
+      "es-US": "Evaluar",
+      "orig": "Dispatched"
+     },
+     "cluster": false,
+     "etr": "2026-12-24T17:00:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-24T06:06Z"
+    }
+   },
+   {
     "parsed_customers": 6,
     "raw_desc": {
      "n_out": 2,
@@ -1208,28 +1227,6 @@
      "cause": null,
      "crew_icon": false,
      "start_time": "2026-12-24T02:29Z"
-    }
-   },
-   {
-    "parsed_customers": 9,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 9
-     },
-     "inc_id": "4696991",
-     "crew_status": {
-      "EN-US": "Assessing",
-      "es-US": "Evaluar",
-      "orig": "Dispatched"
-     },
-     "cluster": false,
-     "etr": "2026-12-24T17:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-24T04:45Z"
     }
    }
   ],
@@ -1293,72 +1290,6 @@
      "cause": null,
      "crew_icon": false,
      "start_time": "2026-12-24T03:39Z"
-    }
-   }
-  ],
-  "MI-DTE": [
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 4,
-      "mask": 5
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": false,
-     "etr": "ETR-NULL",
-     "etr_confidence": null,
-     "comments": "Dec 24, 2026, between 12:30 AM and 8:30 AM",
-     "cause": {
-      "EN-US": "Wind damage",
-      "orig": "WIND"
-     },
-     "crew_icon": false,
-     "start_time": "2026-12-24T04:58:24Z",
-     "lastFileUpdate": "2026-12-24T05:51:09.069Z"
-    }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "n_out": 1,
-     "cust_a": {
-      "val": 4,
-      "mask": 5
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": false,
-     "etr": "ETR-NULL",
-     "etr_confidence": null,
-     "comments": "Between Dec 23, 2026, 6:55 PM and Dec 24, 2026, 2:55 AM",
-     "cause": {
-      "EN-US": "Wind damage",
-      "orig": "WIND"
-     },
-     "crew_icon": false,
-     "start_time": "2026-12-23T23:26:09Z",
-     "lastFileUpdate": "2026-12-24T05:51:09.069Z"
-    }
-   },
-   {
-    "parsed_customers": 6,
-    "raw_desc": {
-     "n_out": 5,
-     "cust_a": {
-      "val": 6
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "ETR-NULL",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-23T13:06:53Z"
     }
    }
   ],
@@ -1429,6 +1360,72 @@
      "cause": null,
      "crew_icon": false,
      "start_time": null
+    }
+   }
+  ],
+  "MI-DTE": [
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": false,
+     "etr": "ETR-NULL",
+     "etr_confidence": null,
+     "comments": "Dec 24, 2026, between 12:30 AM and 8:30 AM",
+     "cause": {
+      "EN-US": "Wind damage",
+      "orig": "WIND"
+     },
+     "crew_icon": false,
+     "start_time": "2026-12-24T04:58:24Z",
+     "lastFileUpdate": "2026-12-24T06:12:01.442Z"
+    }
+   },
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": false,
+     "etr": "ETR-NULL",
+     "etr_confidence": null,
+     "comments": "Between Dec 23, 2026, 6:55 PM and Dec 24, 2026, 2:55 AM",
+     "cause": {
+      "EN-US": "Wind damage",
+      "orig": "WIND"
+     },
+     "crew_icon": false,
+     "start_time": "2026-12-23T23:26:09Z",
+     "lastFileUpdate": "2026-12-24T06:12:01.442Z"
+    }
+   },
+   {
+    "parsed_customers": 7,
+    "raw_desc": {
+     "n_out": 6,
+     "cust_a": {
+      "val": 7
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "ETR-NULL",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-23T13:06:53Z"
     }
    }
   ],

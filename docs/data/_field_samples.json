@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T04:27:08+00:00",
+ "generated_at": "2026-12-30T04:42:05+00:00",
  "why": "diagnostic: identifying the real customers-affected field in each feed's payload",
  "feeds": {
   "NY-NGRID": [
@@ -117,7 +117,7 @@
       "orig": "Arrived"
      },
      "cluster": false,
-     "etr": "2026-12-30T07:30:00Z",
+     "etr": "2026-12-30T07:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": {
@@ -131,24 +131,18 @@
    {
     "parsed_customers": 19,
     "raw_desc": {
-     "n_out": 1,
+     "n_out": 5,
      "cust_a": {
       "val": 19,
       "mask": 20
      },
      "inc_id": null,
-     "crew_status": {
-      "EN-US": "Arrived - A crew is working to restore power. The crew may not be visible due to the location of the damage and may request additional assistance if needed.",
-      "orig": "Arrived"
-     },
-     "cluster": false,
-     "etr": "2026-12-30T07:00:00Z",
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2026-12-30T06:00:00Z",
      "etr_confidence": null,
      "comments": null,
-     "cause": {
-      "EN-US": "Pending Investigation",
-      "orig": "Pending Investigation"
-     },
+     "cause": null,
      "crew_icon": false,
      "start_time": null
     }
@@ -290,23 +284,19 @@
       "val": 4,
       "mask": 5
      },
-     "inc_id": "3710941",
+     "inc_id": "3711181",
      "crew_status": {
       "EN-US": "Assessing",
       "es-US": "Evaluar",
-      "orig": "Dispatched"
+      "orig": "New"
      },
      "cluster": false,
-     "etr": "2026-12-30T08:00:45Z",
+     "etr": "2026-12-30T08:00:00Z",
      "etr_confidence": null,
      "comments": null,
-     "cause": {
-      "EN-US": "EQUIPMENT RELATED",
-      "es-US": "RELACIONADO CON EL EQUIPO",
-      "orig": "EQUIPMENT RELATED"
-     },
+     "cause": null,
      "crew_icon": false,
-     "start_time": "2026-12-29T22:36Z"
+     "start_time": "2026-12-30T04:33Z"
     }
    },
    {
@@ -344,23 +334,19 @@
       "val": 4,
       "mask": 5
      },
-     "inc_id": "3710941",
+     "inc_id": "3711181",
      "crew_status": {
       "EN-US": "Assessing",
       "es-US": "Evaluar",
-      "orig": "Dispatched"
+      "orig": "New"
      },
      "cluster": false,
-     "etr": "2026-12-30T08:00:45Z",
+     "etr": "2026-12-30T08:00:00Z",
      "etr_confidence": null,
      "comments": null,
-     "cause": {
-      "EN-US": "EQUIPMENT RELATED",
-      "es-US": "RELACIONADO CON EL EQUIPO",
-      "orig": "EQUIPMENT RELATED"
-     },
+     "cause": null,
      "crew_icon": false,
-     "start_time": "2026-12-29T22:36Z"
+     "start_time": "2026-12-30T04:33Z"
     }
    }
   ],
@@ -443,28 +429,33 @@
    {
     "parsed_customers": 4,
     "raw_desc": {
-     "n_out": 2,
+     "n_out": 1,
      "cust_a": {
       "val": 4,
       "mask": 5
      },
      "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
+     "crew_status": {
+      "orig": " ",
+      "EN-US": " "
+     },
+     "cluster": false,
      "etr": "ETR-NULL",
      "etr_confidence": null,
      "comments": null,
-     "cause": null,
+     "cause": {
+      "EN-US": "Under Evaluation"
+     },
      "crew_icon": false,
      "start_time": null
     }
    },
    {
-    "parsed_customers": 601,
+    "parsed_customers": 104,
     "raw_desc": {
-     "n_out": 17,
+     "n_out": 14,
      "cust_a": {
-      "val": 601
+      "val": 104
      },
      "inc_id": null,
      "crew_status": null,
@@ -482,20 +473,27 @@
    {
     "parsed_customers": 19,
     "raw_desc": {
-     "n_out": 2,
+     "n_out": 1,
      "cust_a": {
       "val": 19,
       "mask": 20
      },
      "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
+     "crew_status": {
+      "EN-US": "Preparing for Crew Assessment - Your outage has been reported. Crews will be assigned to investigate.",
+      "orig": "Preparing for Crew Assessment"
+     },
+     "cluster": false,
      "etr": "ETR-NULL",
      "etr_confidence": null,
      "comments": null,
-     "cause": null,
+     "cause": {
+      "EN-US": "Inclement Weather",
+      "orig": "Inclement Weather"
+     },
      "crew_icon": false,
-     "start_time": null
+     "start_time": null,
+     "etrOverride": "<b>We expect to restore service to nearly all customers in your area by 12/30/26 03:00 PM, though most customers will have power restored before then. More specific updates about your outage restoration will be provided as details become available. We appreciate your patience.</b>"
     }
    },
    {
@@ -619,6 +617,44 @@
     }
    }
   ],
+  "NE-EVERSOURCE": [
+   {
+    "parsed_customers": 12,
+    "raw_desc": {
+     "n_out": 2,
+     "cluster": true,
+     "cust_a": {
+      "val": 12
+     },
+     "start": "2026-12-29T05:49:25-0500",
+     "etr": "ETR-NULL"
+    }
+   },
+   {
+    "parsed_customers": 41,
+    "raw_desc": {
+     "n_out": 2,
+     "cluster": true,
+     "cust_a": {
+      "val": 41
+     },
+     "start": "2026-12-28T11:34:42-0500",
+     "etr": "ETR-NULL"
+    }
+   },
+   {
+    "parsed_customers": 9,
+    "raw_desc": {
+     "n_out": 3,
+     "cluster": true,
+     "cust_a": {
+      "val": 9
+     },
+     "start": "2026-12-29T06:53:25-0500",
+     "etr": "ETR-NULL"
+    }
+   }
+  ],
   "MD-WV": [
    {
     "parsed_customers": 143,
@@ -676,44 +712,6 @@
     }
    }
   ],
-  "NE-EVERSOURCE": [
-   {
-    "parsed_customers": 12,
-    "raw_desc": {
-     "n_out": 2,
-     "cluster": true,
-     "cust_a": {
-      "val": 12
-     },
-     "start": "2026-12-29T05:49:25-0500",
-     "etr": "ETR-NULL"
-    }
-   },
-   {
-    "parsed_customers": 42,
-    "raw_desc": {
-     "n_out": 3,
-     "cluster": true,
-     "cust_a": {
-      "val": 42
-     },
-     "start": "2026-12-28T11:34:42-0500",
-     "etr": "ETR-NULL"
-    }
-   },
-   {
-    "parsed_customers": 9,
-    "raw_desc": {
-     "n_out": 3,
-     "cluster": true,
-     "cust_a": {
-      "val": 9
-     },
-     "start": "2026-12-29T06:53:25-0500",
-     "etr": "ETR-NULL"
-    }
-   }
-  ],
   "DC-PEPCO": [
    {
     "parsed_customers": 19,
@@ -761,7 +759,7 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": true,
-     "etr": "2026-12-30T07:00:00Z",
+     "etr": "2026-12-30T08:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": null,
@@ -815,19 +813,19 @@
     }
    },
    {
-    "parsed_customers": 4,
+    "parsed_customers": 1,
     "raw_desc": {
      "n_out": 1,
      "cust_a": {
-      "val": 4
+      "val": 1
      },
-     "inc_id": "13231361",
+     "inc_id": "13231510",
      "crew_status": {
-      "EN-US": "On Site",
-      "orig": "ONS"
+      "EN-US": "Pending",
+      "orig": "NEW"
      },
      "cluster": false,
-     "etr": "2026-12-30T06:00:00Z",
+     "etr": "2026-12-30T09:00:00Z",
      "etr_confidence": null,
      "comments": null,
      "cause": {
@@ -836,7 +834,7 @@
      },
      "crew_icon": false,
      "start_time": null,
-     "feederID": "MD2257"
+     "feederID": "DE0244"
     }
    }
   ],
@@ -922,7 +920,11 @@
      "etr": "2026-12-30T10:30:00Z",
      "etr_confidence": null,
      "comments": null,
-     "cause": null,
+     "cause": {
+      "EN-US": "VEHICLE ACCIDENT",
+      "es-US": "ACCIDENTE DE VEH\u00cdCULO",
+      "orig": "VEHICLE ACCIDENT"
+     },
      "crew_icon": false,
      "start_time": "2026-12-30T02:08Z"
     }
@@ -1197,10 +1199,10 @@
       "val": 4,
       "mask": 5
      },
-     "inc_id": "26376060",
+     "inc_id": "26376061",
      "crew_status": null,
      "cluster": false,
-     "etr": "2026-12-30T08:00:00Z",
+     "etr": "2026-12-30T06:30:00Z",
      "etr_confidence": null,
      "comments": "This estimated time of restoration is based upon the time it usually takes to restore service for the type of outage reported. We will continue to update the estimate as more information becomes available. Please check back for updates.",
      "cause": {
@@ -1208,7 +1210,7 @@
       "orig": "Unknown"
      },
      "crew_icon": false,
-     "start_time": "2026-12-29T23:50:59Z"
+     "start_time": "2026-12-30T04:23:30Z"
     }
    }
   ],
@@ -1233,7 +1235,7 @@
      },
      "crew_icon": false,
      "start_time": "2026-12-30T01:33:51Z",
-     "lastFileUpdate": "2026-12-30T04:21:08.320Z"
+     "lastFileUpdate": "2026-12-30T04:31:09.598Z"
     }
    },
    {

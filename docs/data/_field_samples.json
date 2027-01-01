@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T10:29:02+00:00",
+ "generated_at": "2027-01-01T10:35:21+00:00",
  "why": "diagnostic: identifying the real customers-affected field in each feed's payload",
  "feeds": {
   "VA-DOM": [
@@ -459,11 +459,29 @@
     }
    },
    {
-    "parsed_customers": 574,
+    "parsed_customers": 900,
     "raw_desc": {
-     "n_out": 88,
+     "n_out": 107,
      "cust_a": {
-      "val": 574
+      "val": 900
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2027-01-01T23:00:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-28T19:44:17Z"
+    }
+   },
+   {
+    "parsed_customers": 29,
+    "raw_desc": {
+     "n_out": 8,
+     "cust_a": {
+      "val": 29
      },
      "inc_id": null,
      "crew_status": null,
@@ -475,23 +493,46 @@
      "crew_icon": false,
      "start_time": "2026-11-07T11:48:26Z"
     }
+   }
+  ],
+  "NE-EVERSOURCE": [
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "inc_id": "W6227562-0",
+     "cluster": false,
+     "cust_a": {
+      "val": 4,
+      "masked": true
+     },
+     "start": "2027-01-01T04:58:43-0500",
+     "etr": "2027-01-01T08:30:00-0500"
+    }
    },
    {
-    "parsed_customers": 146,
+    "parsed_customers": 4,
     "raw_desc": {
-     "n_out": 24,
+     "inc_id": "W6227563-0",
+     "cluster": false,
      "cust_a": {
-      "val": 146
+      "val": 4,
+      "masked": true
      },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2027-01-01T23:00:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-28T20:53:56Z"
+     "start": "2027-01-01T05:02:53-0500",
+     "etr": "2027-01-01T07:15:00-0500"
+    }
+   },
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "inc_id": "E1578654-0",
+     "cluster": false,
+     "cust_a": {
+      "val": 4,
+      "masked": true
+     },
+     "start": "2026-12-29T12:21:20-0500",
+     "etr": "ETR-NULL"
     }
    }
   ],
@@ -573,47 +614,6 @@
      },
      "crew_icon": false,
      "start_time": "2027-01-01T06:16Z"
-    }
-   }
-  ],
-  "NE-EVERSOURCE": [
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "inc_id": "W6227562-0",
-     "cluster": false,
-     "cust_a": {
-      "val": 4,
-      "masked": true
-     },
-     "start": "2027-01-01T04:58:43-0500",
-     "etr": "2027-01-01T08:30:00-0500"
-    }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "inc_id": "W6227563-0",
-     "cluster": false,
-     "cust_a": {
-      "val": 4,
-      "masked": true
-     },
-     "start": "2027-01-01T05:02:53-0500",
-     "etr": "2027-01-01T07:15:00-0500"
-    }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "inc_id": "E1578654-0",
-     "cluster": false,
-     "cust_a": {
-      "val": 4,
-      "masked": true
-     },
-     "start": "2026-12-29T12:21:20-0500",
-     "etr": "ETR-NULL"
     }
    }
   ],
@@ -838,65 +838,6 @@
     }
    }
   ],
-  "NJ-PSEG": [
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "n_out": 3,
-     "cust_a": {
-      "val": 4,
-      "mask": 5
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2027-01-01T14:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2027-01-01T02:43:35Z"
-    }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "n_out": 2,
-     "cust_a": {
-      "val": 4,
-      "mask": 5
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2027-01-01T14:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2027-01-01T00:04:24Z"
-    }
-   },
-   {
-    "parsed_customers": 4,
-    "raw_desc": {
-     "n_out": 2,
-     "cust_a": {
-      "val": 4,
-      "mask": 5
-     },
-     "inc_id": null,
-     "crew_status": null,
-     "cluster": true,
-     "etr": "2027-01-01T12:30:00Z",
-     "etr_confidence": null,
-     "comments": null,
-     "cause": null,
-     "crew_icon": false,
-     "start_time": "2026-12-31T21:55:36Z"
-    }
-   }
-  ],
   "VAWV-APCO": [
    {
     "parsed_customers": 4,
@@ -960,6 +901,69 @@
      "cause": null,
      "crew_icon": false,
      "start_time": "2027-01-01T01:52Z"
+    }
+   }
+  ],
+  "NJ-PSEG": [
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 2,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "ETR-EXP",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2027-01-01T02:43:35Z"
+    }
+   },
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 1,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": "OMS-12312026-00743",
+     "crew_status": {},
+     "cluster": false,
+     "etr": "ETR-NULL",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": {
+      "EN-US": "Under Investigation",
+      "es-US": "Bajo Investigaci\u00f3n",
+      "orig": "INV"
+     },
+     "crew_icon": false,
+     "start_time": "2027-01-01T00:04:24Z"
+    }
+   },
+   {
+    "parsed_customers": 4,
+    "raw_desc": {
+     "n_out": 2,
+     "cust_a": {
+      "val": 4,
+      "mask": 5
+     },
+     "inc_id": null,
+     "crew_status": null,
+     "cluster": true,
+     "etr": "2027-01-01T12:30:00Z",
+     "etr_confidence": null,
+     "comments": null,
+     "cause": null,
+     "crew_icon": false,
+     "start_time": "2026-12-31T21:55:36Z"
     }
    }
   ],
@@ -1253,7 +1257,7 @@
      },
      "crew_icon": false,
      "start_time": "2027-01-01T08:18:46Z",
-     "lastFileUpdate": "2027-01-01T10:21:08.959Z"
+     "lastFileUpdate": "2027-01-01T10:31:09.712Z"
     }
    },
    {
@@ -1287,24 +1291,24 @@
      "cluster": false,
      "etr": "ETR-NULL",
      "etr_confidence": null,
-     "comments": "Jan 1, 2027, between 1:25 AM and 5:25 AM",
+     "comments": "Jan 1, 2027, between 1:25 PM and 5:25 PM",
      "cause": {
       "EN-US": "Pending crew assessment",
       "orig": "NOCAUSE"
      },
      "crew_icon": false,
      "start_time": "2027-01-01T05:50:53Z",
-     "lastFileUpdate": "2027-01-01T10:21:08.959Z"
+     "lastFileUpdate": "2027-01-01T10:31:09.712Z"
     }
    }
   ],
   "MD-WV": [
    {
-    "parsed_customers": 378,
+    "parsed_customers": 351,
     "raw_desc": {
      "n_out": 3,
      "cust_a": {
-      "val": 378
+      "val": 351
      },
      "inc_id": null,
      "crew_status": null,
@@ -1373,7 +1377,7 @@
      "inc_id": null,
      "crew_status": null,
      "cluster": false,
-     "etr": "2027-01-01T13:15:00Z",
+     "etr": "2027-01-01T14:00:00Z",
      "etr_confidence": null,
      "comments": "An outage has been reported in your area. We are working to determine a restoration time.",
      "cause": null,
